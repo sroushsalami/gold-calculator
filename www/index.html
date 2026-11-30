@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f27d0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ماشین حساب عیار طلا</title>
+<style>
+:root{--bg1:#d9dadc;--bg2:#b9bbbf;--card:#f4f4f5;--text:#1d1d1f;--sub:#5a5a5f;--key1:#fdfdfd;--key2:#dcdcde;--keyb:#a9a9ad;--or1:#ffb35a;--or2:#f27d0c;--field:#fff;--fieldb:#b5b5b9;--screen:#2b2b2e;--screent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a2a2d;--bg2:#17171a;--card:#232326;--text:#f2f2f3;--sub:#a5a5ab;--key1:#4a4a4f;--key2:#37373b;--keyb:#1a1a1c;--field:#2f2f33;--fieldb:#4a4a50;--screen:#0e0e10}}
+:root[data-theme="dark"]{--bg1:#2a2a2d;--bg2:#17171a;--card:#232326;--text:#f2f2f3;--sub:#a5a5ab;--key1:#4a4a4f;--key2:#37373b;--keyb:#1a1a1c;--field:#2f2f33;--fieldb:#4a4a50;--screen:#0e0e10}
+html{color-scheme:light dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding:10px 12px 16px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px}
+h1{font-size:18px;margin:0}
+h1 b{color:var(--or2)}
+#theme{border:0;background:none;font-size:20px;cursor:pointer;color:var(--text)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:2px solid var(--fieldb);background:var(--field);color:var(--text)}
+.expr{min-height:56px;direction:ltr;text-align:right;font-size:26px;padding:10px 12px;border-radius:10px;border:2px solid var(--fieldb);background:var(--field);word-break:break-all}
+.tab{padding:9px 2px;border-radius:12px;border:1px solid var(--keyb);background:linear-gradient(var(--key1),var(--key2));color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.tab.on{background:linear-gradient(var(--or1),var(--or2));color:#fff;border-color:#c85f00;font-weight:bold}
+.card{background:var(--card);border-radius:16px;padding:12px;box-shadow:0 2px 8px #0003}
+.desc{font-size:12px;color:var(--sub);margin:0 0 8px}
+label{display:block;font-size:13px;margin:8px 0 4px}
+input{width:100%;font:inherit;font-size:20px;direction:ltr;text-align:left;padding:9px 12px;border-radius:10px;border:2px solid var(--fieldb);background:var(--field);color:var(--text)}
+input:focus{outline:none;border-color:var(--or2);box-shadow:0 0 0 3px #f27d0c40}
+.screen{margin-top:12px;background:var(--screen);color:var(--screent);border-radius:12px;padding:10px 14px}
+.screen small{display:block;color:#bbb;font-size:12px}
+.screen .big{font-size:30px;font-weight:bold;direction:ltr;text-align:left;color:#ffb35a;min-height:38px}
+.screen .det{font-size:12px;color:#ccc;direction:ltr;text-align:left;line-height:1.6}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;direction:ltr}
+.k{height:54px;border-radius:14px;border:1px solid var(--keyb);background:linear-gradient(var(--key1),var(--key2));color:var(--text);font:inherit;font-size:24px;cursor:pointer;box-shadow:0 2px 0 var(--keyb)}
+.k:active{transform:translateY(2px);box-shadow:none}
+.k.or{background:linear-gradient(var(--or1),var(--or2));color:#fff;border-color:#c85f00;box-shadow:0 2px 0 #c85f00}
+.k.w2{grid-column:span 2}
+.k.sm{font-size:16px}
+#print{display:none}
+@media print{html,body{background:#fff!important;display:block;min-height:0}.app{display:none!important}
+#print{display:block;color:#000;background:#fff;direction:rtl;font-family:Tahoma,sans-serif;padding:24px}
+#print h2{text-align:center;margin:0 0 18px}#print table{width:100%;border-collapse:collapse}
+#print th,#print td{border:1px solid #000;padding:9px 12px;font-size:15px;text-align:right}#print th{background:#eee;width:50%}
+#print .fm{font-size:12px;margin-top:12px}#print .sig{display:flex;justify-content:space-between;margin-top:60px;font-size:14px}#print .sig span{border-top:1px solid #000;padding-top:6px;width:40%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1><b>★</b> ماشین حساب عیار طلا</h1><button id="theme" title="تم">◐</button></header>
+<div class="tabs" id="tabs"></div>
+<div class="card">
+<p class="desc" id="desc"></p>
+<div id="fields"></div>
+<div class="screen"><small id="rl"></small><div class="big" id="res">—</div><div class="det" id="det"></div></div>
+<div class="pad" id="pad"></div>
+<div id="act"></div>
+</div>
+</div>
+<div id="print"></div>
+<script>
+const fmt=(n,d=4)=>isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d}):'—';
+const COLORS=[['زرد',{'مس':.5,'نقره':.5}],['رز (صورتی)',{'مس':.9,'نقره':.1}],['قرمز (مسی)',{'مس':1}],['سفید (پالادیوم)',{'پالادیوم':.68,'نقره':.32}],['سبز',{'نقره':.9,'مس':.1}]];
+const calcs=[
+{tab:'تبدیل به عیار ۷۵۰',rl:'وزن معادل در عیار هدف',desc:'وزن شمش با عیار X را به معادل وزن آن در عیار هدف (پیش‌فرض ۷۵۰) تبدیل کنید. (وزن معادل = وزن × عیار X ÷ عیار هدف)',
+ f:[['وزن شمش (گرم)','31.58'],['عیار شمش X','762'],['عیار هدف','750']],
+ run:([w,x,t])=>{const r=w*x/t;return{raw:r,l:'وزن معادل در عیار هدف',v:fmt(r),d:[]}}},
+{tab:'افزودن شمش برای ۷۵۰',rl:'وزن شمش اضافه‌شونده (گرم)',desc:'چه مقدار از شمش عیار بالاتر به شمش موجود اضافه شود تا عیار نهایی برسد به عیار هدف. (وزن اضافه‌شونده = وزن موجود × (عیار هدف − عیار موجود) ÷ (عیار اضافه‌شونده − عیار هدف))',
+ f:[['وزن شمش موجود (گرم)','130'],['عیار شمش موجود','733.334945'],['عیار شمش اضافه‌شونده','950'],['عیار هدف','750']],
+ run:([k,j,l,t])=>{
+  if(j===t)return{v:'0',d:['عیار شمش موجود همان عیار هدف است؛ چیزی لازم نیست.']};
+  if(j>t){const a=k*(j-t)/t;return{l:'وزن آلیاژ لازم (مس، نقره و ...) به گرم',v:fmt(a),
+   desc:'شمش موجود از عیار هدف خالص‌تر است؛ پس به‌جای شمش عیار بالاتر، باید فلز غیرطلا (آلیاژ: مس، نقره، پالادیوم و ...) اضافه کنید تا عیار پایین بیاید. (وزن آلیاژ = وزن موجود × (عیار موجود − عیار هدف) ÷ عیار هدف)',
+   d:['وزن کل پس از افزودن: '+fmt(k+a)+' (وزن موجود + آلیاژ)','برای رنگ‌های رایج، آلیاژ را این‌طور تقسیم کنید (تقریبی):',...COLORS.map(([n,r])=>n+': '+Object.entries(r).map(([m,x])=>m+' '+fmt(a*x,3)+' گرم').join(' + '))]}}
+  if(l<=t)return{l:'غیرممکن',v:'—',desc:'برای بالا بردن عیار، عیار شمش اضافه‌شونده باید بیشتر از عیار هدف باشد.',d:[]};
+  const i=t-j,h=l-t,g=k*i,m=g/h;return{v:fmt(m),d:['وزن اختلاف: '+fmt(g)+' (وزن موجود × اختلاف عیار موجود)','اختلاف عیار موجود: '+fmt(i)+' (هدف − موجود)','اختلاف عیار اضافه: '+fmt(h)+' (اضافه‌شونده − هدف)','وزن کل نهایی: '+fmt(k+m)+' (موجود + اضافه‌شونده)']}}},{tab:'عیار و کارات (ری‌گیری)',rl:'عیار طلا (از ۱۰۰۰)',desc:'از وزن اولیه نمونه و وزن طلای خالص باقی‌مانده، عیار و کارات ۲۴ را حساب کنید. (عیار = وزن طلای خالص ÷ وزن اولیه × ۱۰۰۰ ، کارات = عیار × ۲۴ ÷ ۱۰۰۰). وزن و عیار به تب‌های دیگر هم منتقل می‌شود.',
+ order:[2,3,4,0,1,5,6],
+ f:[['وزن اولیه نمونه (وزن نمونه با نقره قبل از ذوب)','41.365'],['وزن طلای خالص باقی‌مانده (وزن نمونه بعد از اسید کاری)','31.989'],['تاریخ',new Date().toLocaleDateString('fa-IR'),'txt'],['شماره انگ','','txt'],['نام مشتری / همکار','','txt'],['وزن طلا قبل از ذوب (گرم)','','opt'],['وزن طلا بعد از ذوب (گرم)','','opt']],
+ run:([j,l,dt,st,nm,b,a])=>{const m=l/j*1000,k=m*24/1000;
+  const d=['کارات (از ۲۴): '+fmt(k)+' (عیار × ۲۴ ÷ ۱۰۰۰)'];
+  const rec=[['تاریخ',dt],['شماره انگ',st],['نام مشتری / همکار',nm],['وزن اولیه نمونه (با نقره، قبل از ذوب)',fmt(j)+' گرم'],['وزن طلای خالص (بعد از اسید کاری)',fmt(l)+' گرم'],['عیار (از ۱۰۰۰)',fmt(m)],['کارات (از ۲۴)',fmt(k)]];
+  if(b!==null)rec.push(['وزن طلا قبل از ذوب',fmt(b)+' گرم']);
+  if(a!==null)rec.push(['وزن طلا بعد از ذوب',fmt(a)+' گرم']);
+  if(b!==null&&a!==null){const x=b-a,p=x/b*100;d.push('کاهش وزن در ذوب: '+fmt(x)+' گرم، '+fmt(p,3)+'٪ (قبل از ذوب − بعد از ذوب)');rec.push(['کاهش وزن در ذوب',fmt(x)+' گرم ('+fmt(p,3)+'٪)'])}
+  return{raw:m,v:fmt(m),d,rec}}},
+{tab:'خرید طلا',rl:'مبلغ کل خرید (تومان)',desc:'(ارزش خام = وزن × عیار ÷ ۷۵۰ × قیمت روز) (اجرت = ٪اجرت × ارزش خام) (سود = ٪سود × (ارزش خام + اجرت)) (مالیات = ٪مالیات × (اجرت + سود) یا × کل) (مبلغ کل = خام + اجرت + سود + مالیات). وزن و قیمت روز با تب فروش مشترک است.',
+ f:[['وزن طلا (گرم)','31.58'],['عیار طلا','750'],['قیمت روز هر گرم عیار ۷۵۰ (تومان)',''],['اجرت ساخت ٪','5'],['سود طلافروش ٪','7'],['نوع مالیات','profit','sel',null,{profit:['مالیات از (اجرت + سود)','9'],total:['مالیات از کل','2']}],['درصد مالیات','9']],
+ run:([w,f,p,oj,pr,mode,tp])=>{const e=w*f/750,raw=e*p,o=raw*oj/100,pf=(raw+o)*pr/100,tx=(mode==='profit'?o+pf:raw+o+pf)*tp/100,tot=raw+o+pf+tx;
+  return{v:fmt(tot,0),d:['وزن معادل ۷۵۰: '+fmt(e),'ارزش خام طلا: '+fmt(raw,0)+' تومان','اجرت ساخت: '+fmt(o,0)+' تومان','سود طلافروش: '+fmt(pf,0)+' تومان','مالیات: '+fmt(tx,0)+' تومان','قیمت هر گرم با همه هزینه‌ها: '+fmt(tot/w,0)+' تومان']}}},
+{tab:'فروش طلا',rl:'مبلغ فروش (تومان)',modeIdx:1,desc:'دو حالت: (۱) فرمول: (مبلغ = وزن × عیار دست دوم ÷ ۷۵۰ × قیمت ۱۸ عیار) یا (۲) تابلو: (مبلغ = وزن × قیمت دست دوم تابلوی فروشنده). وزن و قیمت روز با تب خرید مشترک است.',
+ f:[['وزن طلا (گرم)','31.58'],['روش محاسبه','formula','sel',null,{formula:['بر اساس فرمول ۷۵۰'],board:['قیمت دست دوم تابلوی فروشنده']}],['عیار دست دوم','740','','formula'],['قیمت روز هر گرم ۱۸ عیار (تومان)','','','formula'],['قیمت دست دوم تابلو، هر گرم (تومان)','','','board']],
+ run:([w,m,f,p,pb])=>m==='formula'?{v:fmt(w*f/750*p,0),d:['وزن معادل ۷۵۰: '+fmt(w*f/750)]}:{v:fmt(w*pb,0),d:[]}},
+{tab:'ماشین حساب',rl:'نتیجه',type:'calc',desc:'ماشین حساب ساده با درصد؛ مثلاً ‎200+10%‎ می‌شود ۲۲۰.'}
+];
+let cur=0,act=0,expr='',fresh=false;
+let vals=calcs.map(c=>c.f?c.f.map(x=>x[1]):[]);
+try{const p=JSON.parse(localStorage.getItem('goldprices'));if(p){vals[3][2]=vals[4][3]=p[0]||'';vals[4][4]=p[1]||''}}catch(e){}
+const $=id=>document.getElementById(id);
+const ins=()=>[...document.querySelectorAll('#fields input')];
+const vis=(c,i,f)=>!f[3]||vals[i][c.modeIdx]===f[3];
+const parse=(c,i)=>c.f.map((f,k)=>f[2]==='sel'||f[2]==='txt'?vals[i][k]:f[2]==='opt'?(isNaN(parseFloat(vals[i][k]))?null:parseFloat(vals[i][k])):vis(c,i,f)?parseFloat(vals[i][k]):0);
+const ok=a=>a.every(v=>v===null||typeof v==='string'||!isNaN(v));
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let lastO=null;
+function norm(s){return s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[^0-9.]/g,'')}
+function ev(s){s=s.replace(/[+\-×÷−*/]+$/,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');let p=0;
+ const num=()=>{if(s[p]==='-'){p++;const r=num();r.v=-r.v;return r}const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(p));if(!m)throw 0;p+=m[0].length;let v=parseFloat(m[0]),pc=false;while(s[p]==='%'){v/=100;p++;pc=true}return{v,pc}};
+ const term=()=>{let a=num(),one=true;while(s[p]==='*'||s[p]==='/'){const o=s[p++],b=num();one=false;if(o==='*')a.v*=b.v;else{if(!b.v)throw 0;a.v/=b.v}}return{v:a.v,pc:a.pc&&one}};
+ let t=term(),acc=t.v;while(s[p]==='+'||s[p]==='-'){const o=s[p++];t=term();const x=t.pc?acc*t.v:t.v;acc=o==='+'?acc+x:acc-x}
+ if(p!==s.length)throw 0;return acc}
+function pushEq(){const n=parse(calcs[0],0);if(ok(n))vals[3][0]=vals[4][0]=String(+calcs[0].run(n).raw.toFixed(6))}
+function userEdit(i){
+ const v=vals[cur][i],t=cur;
+ if(i===0)vals.forEach(a=>a[0]=v);
+ if(t===0&&i===1)vals[1][1]=v;
+ if(t===1&&i===1)vals[0][1]=v;
+ if(t===2){const n=parse(calcs[2],2);if(ok(n)&&n[0]){vals[0][1]=vals[1][1]=String(+(n[1]/n[0]*1000).toFixed(6))}}
+ if(t===3&&i===2)vals[4][3]=v;
+ if(t===4&&i===3)vals[3][2]=v;
+ if(t<3)pushEq();
+ try{localStorage.setItem('goldprices',JSON.stringify([vals[3][2],vals[4][4]]))}catch(e){}
+ compute();
+}
+function compute(){
+ const c=calcs[cur];
+ if(c.type==='calc'){$('rl').textContent=c.rl;$('desc').textContent=c.desc;$('expr').textContent=expr||'0';let r='—';try{if(expr)r=fmt(ev(expr),8)}catch(e){}$('res').textContent=r;$('det').innerHTML='';return}
+ const n=parse(c,cur);const o=ok(n)?c.run(n):null;lastO=o;
+ $('rl').textContent=o&&o.l||c.rl;$('desc').textContent=o&&o.desc||c.desc;
+ $('res').textContent=o?o.v:'—';$('det').innerHTML=o?o.d.join('<br>'):'';
+}
+function build(){
+ const c=calcs[cur];$('desc').textContent=c.desc;
+ if(c.type==='calc'){$('fields').innerHTML='<div class="expr" id="expr"></div>'}
+ else $('fields').innerHTML=(c.order||c.f.map((_,i)=>i)).map(i=>{const f=c.f[i];if(!vis(c,cur,f))return'';
+  if(f[2]==='sel')return`<label>${f[0]}</label><select data-s="${i}">${Object.keys(f[4]).map(k=>`<option value="${k}"${vals[cur][i]===k?' selected':''}>${f[4][k][0]}</option>`).join('')}</select>`;
+  const t=f[2]==='txt';
+  return`<label>${f[0]}</label><input type="text" ${t?'style="direction:rtl;text-align:right;font-size:17px" data-txt="1"':'inputmode="none"'} autocomplete="off" data-i="${i}" value="${esc(vals[cur][i])}">`}).join('');
+ ins().forEach((el,k)=>{
+  el.onfocus=()=>{act=k;el.select()};
+  el.oninput=()=>{if(!el.dataset.txt)el.value=norm(el.value);vals[cur][+el.dataset.i]=el.value;userEdit(+el.dataset.i)};
+ });
+ document.querySelectorAll('#fields select').forEach(s=>s.onchange=()=>{const f=c.f[+s.dataset.s];vals[cur][+s.dataset.s]=s.value;if(f[4][s.value][1])vals[cur][+s.dataset.s+1]=f[4][s.value][1];build()});
+ document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===cur));
+ buildPad();$('act').innerHTML=cur===2?'<button class="k or" id="prt" style="width:100%;margin-top:10px;font-size:18px">🖨 چاپ گزارش ری‌گیری</button>':'';if($('prt'))$('prt').onclick=printIt;act=0;compute();
+}
+function buildPad(){
+ const calc=calcs[cur].type==='calc';
+ const ks=calc?['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','=']:['7','8','9','⌫','4','5','6','C','1','2','3','ENT','0','.'];
+ $('pad').innerHTML=ks.map(k=>{
+  const op=['÷','×','−','+'].includes(k),sm=['C','⌫','%'].includes(k)||op;
+  if(k==='ENT')return'<button class="k or" data-k="ENT" style="grid-row:span 2;height:auto;font-size:34px">↵</button>';
+  if(k==='0')return'<button class="k w2" data-k="0">0</button>';
+  if(k==='=')return'<button class="k or" data-k="=">=</button>';
+  return`<button class="k${sm?' sm':''}" data-k="${k}"${op||k==='%'?' style="color:var(--or2);font-weight:bold"':''}>${k}</button>`}).join('');
+ document.querySelectorAll('.k').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>key(b.dataset.k)});
+}
+function key(k){
+ if(calcs[cur].type==='calc')return calcKey(k);
+ if(k==='ENT')return next();
+ const el=ins()[act];if(!el)return;let v=el.value;
+ if(el.selectionStart===0&&el.selectionEnd===v.length&&v.length&&k!=='C'&&k!=='⌫')v='';
+ if(k==='C')v='';else if(k==='⌫')v=v.slice(0,-1);
+ else if(k==='.'){if(!v.includes('.'))v=(v||'0')+'.'}else v+=k;
+ el.value=v;vals[cur][+el.dataset.i]=v;userEdit(+el.dataset.i);el.focus({preventScroll:true});el.setSelectionRange(v.length,v.length);
+}
+function calcKey(k){
+ const ops='+−×÷',last=expr.slice(-1);
+ if(k==='C'){expr='';fresh=false}
+ else if(k==='⌫'){expr=fresh?'':expr.slice(0,-1);fresh=false}
+ else if(k==='='||k==='ENT'){try{if(expr){expr=String(+ev(expr).toFixed(8));fresh=true}}catch(e){}}
+ else if(ops.includes(k)){if(!expr&&k!=='−')return;if(ops.includes(last))expr=expr.slice(0,-1);expr+=k;fresh=false}
+ else if(k==='%'){if(/[\d%]$/.test(expr))expr+='%'}
+ else{if(fresh){expr='';fresh=false}if(k==='.'&&/\.\d*$/.test(expr.split(/[+−×÷]/).pop()))return;expr+=k}
+ compute();
+}
+function printIt(){
+ const o=lastO;if(!o||!o.rec){$('det').innerHTML+='<br>برای چاپ، وزن‌ها را کامل وارد کنید.';return}
+ $('print').innerHTML='<h2>رسید ری‌گیری طلا</h2><table>'+o.rec.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table><p class="fm">(عیار = وزن طلای خالص ÷ وزن اولیه × ۱۰۰۰ ، کارات = عیار × ۲۴ ÷ ۱۰۰۰)</p><div class="sig"><span>امضای مشتری / همکار</span><span>امضای ری‌گیر</span></div>';
+ try{window.print()}catch(e){$('det').innerHTML+='<br>چاپ در این محیط ممکن نشد؛ از Ctrl+P استفاده کنید.'}
+}
+function next(){const a=ins();if(a.length)a[(act+1)%a.length].focus()}
+$('tabs').innerHTML=calcs.map((c,i)=>`<button class="tab" data-t="${i}">${c.tab}</button>`).join('');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.t;build()});
+document.addEventListener('keydown',e=>{
+ if(calcs[cur].type==='calc'){const m={'*':'×','/':'÷','-':'−','Enter':'=','Backspace':'⌫','Escape':'C'};const k=m[e.key]||e.key;
+  if(/^[0-9.+%=×÷−C⌫]$/.test(k)){e.preventDefault();calcKey(k)}}
+ else if(e.key==='Enter'){e.preventDefault();next()}});
+$('theme').onclick=()=>{const r=document.documentElement;const d=getComputedStyle(r).getPropertyValue('--screen').trim()==='#0e0e10';r.dataset.theme=d?'light':'dark'};
+build();
+try{if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')}catch(e){}
+</script>
+</body>
+</html>
