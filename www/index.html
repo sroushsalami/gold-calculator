@@ -71,8 +71,8 @@ summary{cursor:pointer;font-size:13px;color:var(--or2);padding:6px 0;list-style:
 .pad{flex:none}.pad.adv{grid-template-columns:repeat(5,1fr);margin-top:6px}.pad.adv .k{height:34px;font-size:15px;border-radius:10px}
 .screen+.screen{margin-top:6px}
 .card.roomy .scroll{flex:0 1 auto}
-.card.roomy .dock{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-.card.roomy .screen{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.card.roomy .dock{flex:1 1 auto;display:flex;flex-direction:column;min-height:min-content}
+.card.roomy .screen{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:60px}
 .card.roomy .big{font-size:46px;min-height:0}.card.roomy .screen small{font-size:14px}
 .mz{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .mz[hidden]{display:none}
@@ -82,17 +82,33 @@ summary{cursor:pointer;font-size:13px;color:var(--or2);padding:6px 0;list-style:
 .mzb button{flex:1;height:44px;border-radius:12px;border:1px solid var(--keyb);background:linear-gradient(var(--key1),var(--key2));color:var(--text);font:inherit;font-size:16px;cursor:pointer}
 .mzb .ok{background:linear-gradient(var(--or1),var(--or2));color:#fff;border-color:#c85f00}
 @media (max-height:820px){.k{height:40px;font-size:20px}.pad{gap:5px;margin-top:6px}.tab{padding:7px 2px}.tabs{margin-bottom:6px}.big{font-size:26px;min-height:30px}.card.roomy .big{font-size:38px}.screen{padding:4px 12px}.expr{font-size:24px;min-height:52px}label{margin:4px 0 2px}input{padding:6px 12px}.pad.adv .k{height:30px;font-size:14px}.k.sm{font-size:15px}}
+#theme{margin-inline-start:2px}
+h1{font-size:15px;white-space:nowrap}header{gap:5px}.logo{height:40px}.hb{padding:5px 8px}
+.hb{border:1px solid var(--keyb);background:linear-gradient(var(--key1),var(--key2));color:var(--text);border-radius:10px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#infoB{font-size:18px;padding:3px 9px}
+.ip{position:fixed;inset:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));z-index:60;overflow-y:auto;display:flex;justify-content:center}
+.ip[hidden]{display:none}
+.ipc{width:100%;max-width:440px;padding:12px 14px 24px}
+.iph{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:17px}
+.ipc h4{margin:14px 0 6px;color:var(--or2);font-size:14px}
+.ipc table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:13px}
+.ipc td{padding:7px 10px;border-bottom:1px solid var(--fieldb)}.ipc td:first-child{width:46%;color:var(--sub)}
+.ipc td.v{direction:rtl}
+.lnk{display:block;text-align:center;margin-top:14px;padding:12px;border-radius:12px;background:linear-gradient(var(--or1),var(--or2));color:#fff;text-decoration:none;font-size:16px}
+.msg{font-size:12px;color:var(--sub);margin-top:6px;min-height:16px;word-break:break-all}
+.two{display:flex;gap:8px;margin-top:10px}.two .k{flex:1;height:46px;font-size:15px;width:auto}
 </style>
 </head>
 <body>
 <div class="app">
-<header><img class="logo lg-l" id="hl" alt="Sroush Gold Refining"><img class="logo lg-d" id="hd" alt="Sroush Gold Refining"><h1>ماشین حساب عیار طلا</h1><button id="theme" title="تم">◐</button></header>
+<header><img class="logo lg-l" id="hl" alt="Sroush Gold Refining"><img class="logo lg-d" id="hd" alt="Sroush Gold Refining"><h1>ماشین حساب عیار طلا</h1><button id="unit" class="hb">تومان</button><button id="infoB" class="hb" title="اطلاعات">ⓘ</button><button id="theme" title="تم">◐</button></header>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="card">
 <div class="scroll" id="sc"><details class="info"><summary>ⓘ توضیحات و فرمول</summary><p class="desc" id="desc"></p></details><div id="fields"></div><details class="more" id="more"><summary>جزئیات و فرمول ▾</summary><div class="det" id="det"></div></details><div id="act"></div></div>
 <div class="dock"><div class="screen"><small id="rl"></small><div class="big" id="res">—</div></div><div class="screen" id="s2" style="display:none"><small id="rl2"></small><div class="big" id="res2"></div></div><div class="pad adv" id="pad2" style="display:none"></div><div class="pad" id="pad"></div></div>
 </div>
 </div>
+<div class="ip" id="ip" hidden><div class="ipc"><div class="iph"><b>اطلاعات و پیش‌فرض‌ها</b><button class="hb" id="ipx">✕ بستن</button></div><div id="ipb"></div></div></div>
 <div class="mz" id="mz" hidden><div class="mzc"><h3>مظنه امروز</h3><p>قیمت یک مثقال طلای ۷۰۵ را به تومان وارد کنید. (اختیاری)</p><input id="mzi" type="text" inputmode="numeric" autocomplete="off" placeholder="مثلاً 111,865,820"><div class="g18" id="mzg"></div><div class="mzb"><button id="mzc">رد شدن</button><button id="mzo" class="ok">تأیید</button></div></div></div>
 <div id="print"></div>
 <script>
@@ -104,7 +120,7 @@ const calcs=[
 {tab:'تبدیل به عیار ۷۵۰',rl:'وزن معادل در عیار هدف',desc:'وزن شمش با عیار X را به معادل وزن آن در عیار هدف (پیش‌فرض ۷۵۰) تبدیل کنید. (وزن معادل = وزن × عیار X ÷ عیار هدف) (قیمت شمش = وزن معادل × قیمت هر گرم ۱۸ عیار × عیار هدف ÷ ۷۵۰؛ قیمت از مظنه یا تب خرید و فروش گرفته می‌شود)',
  f:[['وزن شمش (گرم)','31.58'],['عیار شمش X','762'],['عیار هدف','750']],
  l2:'قیمت شمش در عیار هدف (تومان)',
- run:([w,x,t])=>{const r=w*x/t,p=parseFloat(vals[3][2]),pr=isNaN(p)?null:r*p*t/750;return{raw:r,l:'وزن معادل در عیار هدف',v:fmt(r),v2:pr===null?'—':fmt(pr,0),d:pr===null?['برای محاسبه قیمت، مظنه یا قیمت روز را در تب خرید یا فروش (یا هنگام شروع برنامه) وارد کنید.']:[]}}},
+ run:([w,x,t])=>{const r=w*x/t,p=parseFloat(vals[3][2]),pr=isNaN(p)?null:r*p*t/750;return{raw:r,l:'وزن معادل در عیار هدف',v:fmt(r),v2:pr===null?'—':fm(pr),d:pr===null?['برای محاسبه قیمت، مظنه یا قیمت روز را در تب خرید یا فروش (یا هنگام شروع برنامه) وارد کنید.']:[]}}},
 {tab:'افزودن شمش برای ۷۵۰',rl:'وزن شمش اضافه‌شونده (گرم)',desc:'چه مقدار از شمش عیار بالاتر به شمش موجود اضافه شود تا عیار نهایی برسد به عیار هدف. (وزن اضافه‌شونده = وزن موجود × (عیار هدف − عیار موجود) ÷ (عیار اضافه‌شونده − عیار هدف))',
  f:[['وزن شمش موجود (گرم)','130'],['عیار شمش موجود','733.334945'],['عیار شمش اضافه‌شونده','950'],['عیار هدف','750']],
  run:([k,j,l,t])=>{
@@ -125,13 +141,13 @@ const calcs=[
   return{raw:m,v:fmt(m),d,rec}}},
 {tab:'خرید طلا',rl:'مبلغ کل خرید (تومان)',desc:'(ارزش خام = وزن × عیار ÷ ۷۵۰ × قیمت روز) (اجرت = ٪اجرت × ارزش خام) (سود = ٪سود × (ارزش خام + اجرت)) (مالیات = ٪مالیات × (اجرت + سود) یا × کل) (مبلغ کل = خام + اجرت + سود + مالیات). وزن و قیمت روز با تب فروش مشترک است.',
  f:[['وزن طلا (گرم)','31.58'],['عیار طلا','750'],['قیمت روز هر گرم عیار ۷۵۰ (تومان)',''],['اجرت ساخت ٪','5'],['سود طلافروش ٪','7'],['نوع مالیات','profit','sel',null,{profit:['مالیات از (اجرت + سود)','9'],total:['مالیات از کل','2']}],['درصد مالیات','9'],['مظنه (قیمت یک مثقال طلای ۷۰۵) (تومان)','','moz']],
- order:[7,0,1,2,3,4,5,6],group:{n:'تنظیمات پیشرفته (اجرت، سود، مالیات)',i:[3,4,5,6]},
+ order:[7,0,1,2,3,4,5,6],group:{n:'تنظیمات پیشرفته (اجرت، سود، مالیات)',i:[3,4,5,6]},money:[2,7],
  run:([w,f,p,oj,pr,mode,tp])=>{const e=w*f/750,raw=e*p,o=raw*oj/100,pf=(raw+o)*pr/100,tx=(mode==='profit'?o+pf:raw+o+pf)*tp/100,tot=raw+o+pf+tx;
-  return{v:fmt(tot,0),d:['وزن معادل ۷۵۰: '+fmt(e),'ارزش خام طلا: '+fmt(raw,0)+' تومان','اجرت ساخت: '+fmt(o,0)+' تومان','سود طلافروش: '+fmt(pf,0)+' تومان','مالیات: '+fmt(tx,0)+' تومان','قیمت هر گرم با همه هزینه‌ها: '+fmt(tot/w,0)+' تومان']}}},
+  return{v:fm(tot),d:['وزن معادل ۷۵۰: '+fmt(e),'ارزش خام طلا: '+fm(raw)+' '+UN,'اجرت ساخت: '+fm(o)+' '+UN,'سود طلافروش: '+fm(pf)+' '+UN,'مالیات: '+fm(tx)+' '+UN,'قیمت هر گرم با همه هزینه‌ها: '+fm(tot/w)+' '+UN]}}},
 {tab:'فروش طلا',rl:'مبلغ فروش (تومان)',modeIdx:1,desc:'دو حالت: (۱) فرمول: (مبلغ = وزن × عیار دست دوم ÷ ۷۵۰ × قیمت ۱۸ عیار) یا (۲) تابلو: (مبلغ = وزن × قیمت دست دوم تابلوی فروشنده). وزن و قیمت روز با تب خرید مشترک است.',
  f:[['وزن طلا (گرم)','31.58'],['روش محاسبه','formula','sel',null,{formula:['بر اساس فرمول ۷۵۰'],board:['قیمت دست دوم تابلوی فروشنده']}],['عیار دست دوم','740','','formula'],['قیمت روز هر گرم ۱۸ عیار (تومان)','','','formula'],['قیمت دست دوم تابلو، هر گرم (تومان)','','','board'],['مظنه (قیمت یک مثقال طلای ۷۰۵) (تومان)','','moz']],
- order:[5,0,1,2,3,4],
- run:([w,m,f,p,pb])=>m==='formula'?{v:fmt(w*f/750*p,0),d:['وزن معادل ۷۵۰: '+fmt(w*f/750)]}:{v:fmt(w*pb,0),d:[]}},
+ order:[5,0,1,2,3,4],money:[3,4,5],
+ run:([w,m,f,p,pb])=>m==='formula'?{v:fm(w*f/750*p),d:['وزن معادل ۷۵۰: '+fmt(w*f/750)]}:{v:fm(w*pb),d:[]}},
 {tab:'ماشین حساب',rl:'نتیجه',type:'calc',desc:'ماشین حساب ساده با درصد (مثلاً 200+10% می‌شود 220) و حالت پیشرفته با sin، cos، tan، ln، log، √، توان و فاکتوریل. در حالت پیشرفته زاویه‌ها پیش‌فرض بر حسب درجه (DEG) است.'}
 ];
 let cur=0,act=0,expr='',fresh=false;
@@ -147,7 +163,11 @@ const fmtIn=r=>{r=String(r);if(r==='')return'';const q=r.split('.'),a=q[0].repla
 const dispExpr=e=>e.replace(/\d+(\.\d*)?/g,m=>fmtIn(m));
 const n2s=r=>{r=+r.toPrecision(12);return Math.abs(r)>=1e-6&&Math.abs(r)<1e21||r===0?String(r):r.toFixed(12).replace(/0+$/,'')};
 function fit(el){if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||28;while(el.scrollWidth>el.clientWidth+1&&f>14){f-=2;el.style.fontSize=f+'px'}}
-let adv=false;
+let adv=false,UF=1,UN='تومان';try{if(localStorage.getItem('goldunit')==='R'){UF=10;UN='ریال'}}catch(e){}
+const fm=n=>fmt(n*UF,0),UL=t=>String(t).replace(/تومان/g,UN);
+const isM=(c,i)=>!!(c.money&&c.money.includes(i));
+const toD=(c,i,v)=>{if(!isM(c,i)||v===''||v===undefined||UF===1)return v;const n=parseFloat(v);return isNaN(n)?v:String(+(n*UF).toFixed(4))};
+const fromD=(c,i,r)=>{if(!isM(c,i)||r===''||UF===1)return r;const n=parseFloat(r);return isNaN(n)?r:String(+(n/UF).toFixed(6))};
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 let lastO=null;
 function norm(s){return s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g,'').replace(/[٫،]/g,'.').replace(/[^0-9.]/g,'')}
@@ -174,7 +194,7 @@ function ev(s){
   throw 0};
  const r=E();if(p!==s.length||!isFinite(r))throw 0;return r}
 function pushEq(){const n=parse(calcs[0],0);if(ok(n))vals[3][0]=vals[4][0]=String(+calcs[0].run(n).raw.toFixed(6))}
-function refresh(){allIns().forEach(el=>{if(el===document.activeElement)return;const k=+el.dataset.i,v=vals[cur][k];if(v===undefined)return;const w=el.dataset.txt?v:fmtIn(v);if(el.value!==w)el.value=w})}
+function refresh(){const c=calcs[cur];allIns().forEach(el=>{if(el===document.activeElement)return;const k=+el.dataset.i,v=vals[cur][k];if(v===undefined)return;const w=el.dataset.txt?v:fmtIn(toD(c,k,v));if(el.value!==w)el.value=w})}
 function userEdit(i){
  const v=vals[cur][i],t=cur,G=4.3318,n=parseFloat(v);
  if(i===0)vals.forEach(a=>a[0]=v);
@@ -191,12 +211,12 @@ function compute(){
  const c=calcs[cur];
  if(c.type==='calc'){$('rl').textContent=c.rl;$('desc').textContent=c.desc;$('expr').textContent=expr?dispExpr(expr):'0';let r='—';try{if(expr)r=fmt(ev(expr),8)}catch(e){}$('res').textContent=r;$('s2').style.display='none';$('det').innerHTML='';$('more').style.display='none';fit($('res'));return}
  const n=parse(c,cur);const o=ok(n)?c.run(n):null;lastO=o;
- $('rl').textContent=o&&o.l||c.rl;$('desc').textContent=o&&o.desc||c.desc;
+ $('rl').textContent=UL(o&&o.l||c.rl);$('desc').textContent=o&&o.desc||c.desc;
  $('res').textContent=o?o.v:'—';$('det').innerHTML=o?o.d.join('<br>'):'';
  $('more').style.display=o&&o.d.length?'':'none';
  if(o&&o.desc){$('more').open=true;document.querySelector('.info').open=true}
- $('s2').style.display=c.l2?'':'none';if(c.l2){$('rl2').textContent=c.l2;$('res2').textContent=o?o.v2:'—'}
- const g=$('g18');if(g){const m=parseFloat(vals[cur][cur===3?7:5]);g.textContent=isNaN(m)?'قیمت هر گرم ۱۸ عیار = مظنه ÷ ۴٫۳۳۱۸':'قیمت هر گرم ۱۸ عیار: '+fmt(Math.round(m/4.3318),0)+' تومان'}
+ $('s2').style.display=c.l2?'':'none';if(c.l2){$('rl2').textContent=UL(c.l2);$('res2').textContent=o?o.v2:'—'}
+ const g=$('g18');if(g){const m=parseFloat(vals[cur][cur===3?7:5]);g.textContent=isNaN(m)?'قیمت هر گرم ۱۸ عیار = مظنه ÷ ۴٫۳۳۱۸':'قیمت هر گرم ۱۸ عیار: '+fm(Math.round(m/4.3318))+' '+UN}
  fit($('res'));fit($('res2'));
 }
 function build(){
@@ -207,18 +227,21 @@ function build(){
   const fh=i=>{const f=c.f[i];if(!vis(c,cur,f))return'';
    if(f[2]==='sel')return`<label>${f[0]}</label><select data-s="${i}">${Object.keys(f[4]).map(k=>`<option value="${k}"${vals[cur][i]===k?' selected':''}>${f[4][k][0]}</option>`).join('')}</select>`;
    const t=f[2]==='txt';
-   return`<label>${f[0]}</label><input type="text" ${t?'style="direction:rtl;text-align:right;font-size:17px" data-txt="1"':'inputmode="none"'} autocomplete="off" data-i="${i}" value="${esc(t?vals[cur][i]:fmtIn(vals[cur][i]))}">${f[2]==='moz'?'<div class="g18" id="g18"></div>':''}`};
+   return`<label>${UL(f[0])}</label><input type="text" ${t?'style="direction:rtl;text-align:right;font-size:17px" data-txt="1"':'inputmode="none"'} autocomplete="off" data-i="${i}" value="${esc(t?vals[cur][i]:fmtIn(toD(c,i,vals[cur][i])))}">${f[2]==='moz'?'<div class="g18" id="g18"></div>':''}`};
   const ord=c.order||c.f.map((_,i)=>i),gs=c.group?c.group.i:[];
   $('fields').innerHTML=ord.filter(i=>!gs.includes(i)).map(fh).join('')+(c.group?`<details class="grp" id="grp"${c.gopen?' open':''}><summary>${c.group.n} ▾</summary>${ord.filter(i=>gs.includes(i)).map(fh).join('')}</details>`:'');
   const g=$('grp');if(g)g.ontoggle=()=>{c.gopen=g.open};
  }
  allIns().forEach(el=>{
   el.onfocus=()=>{act=ins().indexOf(el);el.select();try{el.scrollIntoView({block:'nearest'})}catch(e){}};
-  el.oninput=()=>{const k=+el.dataset.i;if(el.dataset.txt)vals[cur][k]=el.value;else{const r=norm(el.value);el.value=fmtIn(r);vals[cur][k]=r}userEdit(k)};
+  el.oninput=()=>{const k=+el.dataset.i;if(el.dataset.txt)vals[cur][k]=el.value;else{const r=norm(el.value);el.value=fmtIn(r);vals[cur][k]=fromD(c,k,r)}userEdit(k)};
  });
  document.querySelectorAll('#fields select').forEach(s=>s.onchange=()=>{const f=c.f[+s.dataset.s];vals[cur][+s.dataset.s]=s.value;if(f[4][s.value][1])vals[cur][+s.dataset.s+1]=f[4][s.value][1];build()});
  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===cur));
- buildPad();$('act').innerHTML=cur===2?'<button class="k or" id="prt" style="width:100%;margin-top:10px;font-size:18px">🖨 چاپ گزارش ری‌گیری</button>':'';if($('prt'))$('prt').onclick=printIt;act=0;compute();
+ buildPad();
+ $('act').innerHTML=cur===2?'<div class="two"><button class="k or" id="prt">🖨 چاپ گزارش</button><button class="k" id="sav">💾 ذخیره ری‌گیری</button></div><div class="msg" id="smsg"></div>':'';
+ if($('prt')){$('prt').onclick=printIt;$('sav').onclick=saveIt}
+ act=0;compute();
 }
 function buildPad(){
  const calc=calcs[cur].type==='calc';
@@ -237,11 +260,11 @@ function buildPad(){
 function key(k){
  if(calcs[cur].type==='calc')return calcKey(k);
  if(k==='ENT')return next();
- const el=ins()[act];if(!el)return;const i=+el.dataset.i,txt=!!el.dataset.txt;let v=vals[cur][i];
+ const c=calcs[cur],el=ins()[act];if(!el)return;const i=+el.dataset.i,txt=!!el.dataset.txt;let v=txt?el.value:norm(el.value);
  if(el.selectionStart===0&&el.selectionEnd===el.value.length&&el.value.length&&k!=='C'&&k!=='⌫')v='';
  if(k==='C')v='';else if(k==='⌫')v=v.slice(0,-1);
  else if(k==='.'){if(!v.includes('.'))v=(v||'0')+'.'}else v+=k;
- vals[cur][i]=v;el.value=txt?v:fmtIn(v);userEdit(i);el.focus({preventScroll:true});el.setSelectionRange(el.value.length,el.value.length);
+ vals[cur][i]=txt?v:fromD(c,i,v);el.value=txt?v:fmtIn(v);userEdit(i);el.focus({preventScroll:true});el.setSelectionRange(el.value.length,el.value.length);
 }
 function calcKey(k){
  const ops='+−×÷',last=expr.slice(-1),dig=/[\d)πe%!]$/;
@@ -275,15 +298,74 @@ function printIt(){
  setTimeout(()=>{try{window.print()}catch(e){$('det').innerHTML+='<br>چاپ در این محیط ممکن نشد؛ از Ctrl+P استفاده کنید.'}},300)
 }
 function initMz(){
- const G=4.3318,m=$('mz'),i=$('mzi'),sh=()=>{const n=parseFloat(norm(i.value));$('mzg').textContent=isNaN(n)?'':'قیمت هر گرم ۱۸ عیار: '+fmt(Math.round(n/G),0)+' تومان'};
- i.value=fmtIn(vals[3][7]||'');sh();
+ const G=4.3318,c=calcs[3],m=$('mz'),i=$('mzi');
+ m.querySelector('p').textContent='قیمت یک مثقال طلای ۷۰۵ را به '+UN+' وارد کنید. (اختیاری)';
+ const sh=()=>{const n=parseFloat(fromD(c,7,norm(i.value)));$('mzg').textContent=isNaN(n)?'':'قیمت هر گرم ۱۸ عیار: '+fm(Math.round(n/G))+' '+UN};
+ i.value=fmtIn(toD(c,7,vals[3][7]||''));sh();
  i.oninput=()=>{i.value=fmtIn(norm(i.value));sh()};
  const close=()=>{m.hidden=true};
  $('mzc').onclick=close;
- const ok=()=>{const r=norm(i.value),n=parseFloat(r);if(!isNaN(n)){const p=cur;cur=3;vals[3][7]=r;userEdit(7);cur=p;build()}close()};
+ const ok=()=>{const r=fromD(c,7,norm(i.value)),n=parseFloat(r);if(!isNaN(n)){const p=cur;cur=3;vals[3][7]=r;userEdit(7);cur=p;build()}close()};
  $('mzo').onclick=ok;
  i.onkeydown=e=>{if(e.key==='Enter')ok();if(e.key==='Escape')close()};
  m.hidden=false;try{i.focus()}catch(e){}
+}
+function initInfo(){
+ $('unit').textContent=UN;
+ $('unit').onclick=()=>{UF=UF===1?10:1;UN=UF===1?'تومان':'ریال';try{localStorage.setItem('goldunit',UF===1?'T':'R')}catch(e){}$('unit').textContent=UN;build()};
+ $('ipx').onclick=()=>{$('ip').hidden=true};
+ $('infoB').onclick=()=>{
+  const p=parseFloat(vals[3][2]),T=(h,rows)=>'<h4>'+h+'</h4><table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td class="v">'+r[1]+'</td></tr>').join('')+'</table>';
+  $('ipb').innerHTML=
+   T('واحدهای وزن',[['گرم','۱ گرم = ۱۰۰۰ سوت (هر سوت = ۱ میلی‌گرم)'],['مثقال','۱ مثقال ≈ ۴٫۶۰۸ گرم = ۴۶۰۸ سوت (در مظنه ۴٫۶۰۸۳ استفاده می‌شود) = ۲۴ نخود'],['نخود','۱ نخود = ۱۹۲ سوت = ۰٫۱۹۲ گرم'],['قیراط','۱ قیراط = ۲۰۰ سوت = ۰٫۲ گرم (۵ قیراط = ۱ گرم)'],['اونس تروا','۱ اونس = ۳۱٫۱۰۳۵ گرم (حدود ۳۱۱۰۳ سوت)'],['معکوس','۱ گرم ≈ ۰٫۲۱۷ مثقال ≈ ۰٫۰۳۲۱۵ اونس']])+
+   T('عیار',[['طلای خالص','۹۹۹٫۹ (۲۴ عیار)'],['فرمول کارات','کارات = عیار × ۲۴ ÷ ۱۰۰۰'],['۱۸ عیار','۷۵۰'],['۲۲ عیار','۹۱۶'],['۲۱ عیار','۸۷۵'],['۱۴ عیار','۵۸۵'],['۱۰ عیار','۴۱۷'],['طلای ۷۰۵','حدود ۱۶٫۹ عیار']])+
+   T('قیمت و واحد پول',[['مظنه','قیمت یک مثقال طلای ۷۰۵'],['قیمت هر گرم ۱۸ عیار','مظنه ÷ ۴٫۳۳۱۸'],['ضریب ۴٫۳۳۱۸','۴٫۶۰۸۳ × ۰٫۹۴ (۰٫۹۴ = ۷۰۵ ÷ ۷۵۰)'],['قیمت هر سوت','قیمت هر گرم ÷ ۱۰۰۰'+(isNaN(p)?'':' = '+fm(p/1000)+' '+UN+' (۱۸ عیار، بر اساس قیمت فعلی)')],['تومان و ریال','۱ تومان = ۱۰ ریال (با دکمه‌ی بالای صفحه عوض می‌شود)']])+
+   T('پیش‌فرض‌های برنامه',[['اجرت ساخت','۵٪ ارزش طلا'],['سود فروشنده','۷٪ (طلا + اجرت)'],['مالیات','۹٪ از (اجرت + سود) یا ۲٪ از کل'],['عیار هدف','۷۵۰'],['عیار دست‌دوم','۷۴۰']])+
+   '<a class="lnk" href="https://servatmandi.com/" target="_blank" rel="noopener">دریافت قیمت‌ها از servatmandi.com ↗</a>';
+  $('ip').hidden=false};
+}
+const safeName=t=>String(t).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/\s+/g,' ').trim().slice(0,80);
+async function renderReceipt(rec){
+ const W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ try{const im=new Image();im.src=LOGO_L;await im.decode();const w=im.width*200/im.height;x.drawImage(im,(W-w)/2,60,w,200)}catch(e){}
+ const F='Tahoma,"Segoe UI",Roboto,sans-serif';x.direction='rtl';x.fillStyle='#000';x.textAlign='center';x.font='bold 54px '+F;x.fillText('رسید ری‌گیری طلا',W/2,350);
+ let y=400;const rh=84,L=100,Rr=1140,mid=620;x.lineWidth=2;x.strokeStyle='#000';
+ rec.forEach(r=>{x.fillStyle='#eee';x.fillRect(mid,y,Rr-mid,rh);x.strokeRect(L,y,Rr-L,rh);x.beginPath();x.moveTo(mid,y);x.lineTo(mid,y+rh);x.stroke();
+  x.fillStyle='#000';x.textAlign='right';x.font='bold 31px '+F;x.fillText(r[0],Rr-18,y+54,Rr-mid-36);x.font='33px '+F;x.fillText(String(r[1]),mid-18,y+54,mid-L-36);y+=rh});
+ x.textAlign='center';x.font='26px '+F;x.fillStyle='#333';x.fillText('(عیار = وزن طلای خالص ÷ وزن اولیه × ۱۰۰۰ ، کارات = عیار × ۲۴ ÷ ۱۰۰۰)',W/2,y+60);
+ x.fillStyle='#000';x.font='30px '+F;[[320,'امضای مشتری / همکار'],[920,'امضای ری‌گیر']].forEach(a=>{x.beginPath();x.moveTo(a[0]-190,H-260);x.lineTo(a[0]+190,H-260);x.stroke();x.fillText(a[1],a[0],H-215)});
+ return cv}
+function makePdf(b64,w,h){
+ const bin=atob(b64),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+ const enc=s=>new TextEncoder().encode(s),parts=[],off=[];let len=0;const push=u=>{parts.push(u);len+=u.length};
+ const PW=595.28,PH=841.89,ih=Math.min(PH,PW*h/w);
+ push(enc('%PDF-1.4\n'));
+ const obj=(n,a,b)=>{off[n]=len;push(enc(n+' 0 obj\n'+a));if(b){push(b);push(enc('\nendstream'))}push(enc('\nendobj\n'))};
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+ obj(4,'<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n',jpg);
+ const cs='q '+PW+' 0 0 '+ih.toFixed(2)+' 0 '+(PH-ih).toFixed(2)+' cm /Im0 Do Q';
+ obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+ const xr=len;let t='xref\n0 6\n0000000000 65535 f \n';for(let n=1;n<=5;n++)t+=String(off[n]).padStart(10,'0')+' 00000 n \n';
+ push(enc(t+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n'));
+ const u=new Uint8Array(len);let p=0;parts.forEach(a=>{u.set(a,p);p+=a.length});
+ let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+async function saveIt(){
+ const msg=t=>{const e=$('smsg');if(e)e.textContent=t},o=lastO;
+ if(!o||!o.rec){msg('برای ذخیره، وزن‌ها را کامل وارد کنید.');return}
+ try{
+  msg('در حال ساخت PDF…');
+  const cv=await renderReceipt(o.rec),pdf=makePdf(cv.toDataURL('image/jpeg',.92).split(',')[1],cv.width,cv.height);
+  const base=safeName(vals[2][4]||'')||('ری‌گیری '+safeName(vals[2][2]||'')).trim()||'ri-giri';
+  const C=window.Capacitor;
+  if(window.native&&window.native.savePdf){const f=await window.native.savePdf(base,pdf);msg('ذخیره شد: '+f)}
+  else if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem){
+   const FS=C.Plugins.Filesystem;try{await FS.requestPermissions()}catch(e){}
+   let nm=base,k=2;for(;;){try{await FS.stat({path:'SAVEINFO/'+nm+'.pdf',directory:'DOCUMENTS'});nm=base+' ('+(k++)+')'}catch(e){break}}
+   await FS.writeFile({path:'SAVEINFO/'+nm+'.pdf',data:pdf,directory:'DOCUMENTS',recursive:true});msg('ذخیره شد: Documents/SAVEINFO/'+nm+'.pdf')}
+  else{const a=document.createElement('a');a.href='data:application/pdf;base64,'+pdf;a.download=base+'.pdf';document.body.appendChild(a);a.click();a.remove();msg('فایل دانلود شد (در مرورگر امکان ساخت پوشه SAVEINFO نیست).')}
+ }catch(e){msg('خطا در ذخیره: '+(e&&e.message||e))}
 }
 function next(){const a=ins();if(a.length)a[(act+1)%a.length].focus()}
 $('tabs').innerHTML=calcs.map((c,i)=>`<button class="tab" data-t="${i}">${c.tab}</button>`).join('');
@@ -294,7 +376,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Enter'){e.preventDefault();next()}});
 $('theme').onclick=()=>{const r=document.documentElement;const d=getComputedStyle(r).getPropertyValue('--screen').trim()==='#0e0e10';r.dataset.theme=d?'light':'dark'};
 $('hl').src=LOGO_L;$('hd').src=LOGO_D;
-build();initMz();
+initInfo();build();initMz();
 try{if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')}catch(e){}
 </script>
 </body>
